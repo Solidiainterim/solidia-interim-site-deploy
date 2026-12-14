@@ -75,4 +75,59 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.current-year').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  // --- Consentement cookies (Google Consent Mode v2) ---
+  // Par défaut, gtag('consent','default', {analytics_storage:'denied', ...})
+  // est déjà posé dans le <head> (build.py) : Google Analytics ne dépose
+  // aucun cookie de mesure tant que le visiteur n'a pas accepté ici.
+  var CONSENT_KEY = 'solidia_cookie_consent';
+  var banner = document.getElementById('cookie-banner');
+  var btnAccept = document.getElementById('cookie-accept');
+  var btnRefuse = document.getElementById('cookie-refuse');
+
+  function applyConsent(value) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        'analytics_storage': value === 'granted' ? 'granted' : 'denied'
+      });
+    }
+  }
+  function getStoredConsent() {
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+  function storeConsent(value) {
+    try { window.localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+  }
+
+  var stored = getStoredConsent();
+  if (stored === 'granted' || stored === 'denied') {
+    applyConsent(stored);
+  } else if (banner) {
+    banner.hidden = false;
+  }
+
+  if (btnAccept) {
+    btnAccept.addEventListener('click', function () {
+      storeConsent('granted');
+      applyConsent('granted');
+      if (banner) banner.hidden = true;
+    });
+  }
+  if (btnRefuse) {
+    btnRefuse.addEventListener('click', function () {
+      storeConsent('denied');
+      applyConsent('denied');
+      if (banner) banner.hidden = true;
+    });
+  }
+
+  // Permet de rouvrir la bannière depuis n'importe quel bouton/lien
+  // marqué data-cookie-settings (ex. "Gérer mes cookies" sur la page
+  // Confidentialité), pour changer d'avis après coup.
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (banner) banner.hidden = false;
+    });
+  });
 });

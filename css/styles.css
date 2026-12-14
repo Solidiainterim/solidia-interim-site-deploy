@@ -134,7 +134,31 @@ section{ padding:clamp(3rem, 6vw, 5.5rem) 0; }
 }
 .btn-outline:hover{ background:var(--brand-green); color:#fff; transform:translateY(-2px); }
 .btn-lg{ padding:1.05em 2em; font-size:1.02rem; }
+.btn-sm{ padding:.6em 1.2em; font-size:.85rem; }
 .btn-block{ width:100%; }
+
+/* Bannière de consentement cookies */
+.cookie-banner{
+  position:fixed; left:0; right:0; bottom:0; z-index:999;
+  background:var(--brand-charcoal-2);
+  color:var(--text-invert);
+  box-shadow:0 -8px 24px rgba(0,0,0,.18);
+}
+.cookie-banner[hidden]{ display:none; }
+.cookie-banner-inner{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:1rem; padding-block:1rem;
+}
+.cookie-banner-inner p{ margin:0; font-size:.85rem; line-height:1.45; flex:1 1 420px; color:rgba(243,246,239,.85); }
+.cookie-banner-inner a{ color:var(--brand-lime); text-decoration:underline; }
+.cookie-banner-actions{ display:flex; gap:.6rem; flex:none; }
+
+/* Bouton stylé comme un lien de texte (ex. "Gérer mes cookies" dans le texte courant) */
+.link-button{
+  background:none; border:none; padding:0; margin:0; cursor:pointer;
+  font:inherit; color:var(--brand-green); text-decoration:underline;
+}
+.link-button:hover{ color:var(--brand-green-dark); }
 
 /* Header */
 .site-header{

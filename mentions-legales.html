@@ -1,11 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DT7WK8C0K"></script>
+<!-- Consent Mode v2 : mesure d'audience désactivée par défaut tant que
+     le visiteur n'a pas répondu à la bannière cookies (voir js/main.js
+     et le bloc .cookie-banner en fin de page). -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4DT7WK8C0K"></script>
+<script>
   gtag('js', new Date());
   gtag('config', 'G-4DT7WK8C0K');
 </script>
@@ -35,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=20261214">
 
 </head>
 <body>
@@ -43,7 +54,7 @@
 <header class="site-header">
   <div class="container header-bar">
     <a href="index.html" class="brand" aria-label="Solidia Interim — accueil">
-      <img src="images/logo.png" alt="Solidia Interim" width="180" height="64" style="height:40px;width:auto;flex:none;">
+      <img src="images/logo.svg" alt="Solidia Interim" width="180" height="64" style="height:40px;width:auto;flex:none;">
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
       <ul style="display:flex; gap:1.35rem; align-items:center;">
@@ -64,7 +75,7 @@
 </header>
 <div class="mobile-nav" role="dialog" aria-modal="true">
   <div class="mobile-nav-head">
-    <img src="images/logo.png" alt="Solidia Interim" style="height:34px;width:auto;background:#fff;padding:.4rem .6rem;border-radius:8px;">
+    <img src="images/logo.svg" alt="Solidia Interim" style="height:34px;width:auto;background:#fff;padding:.4rem .6rem;border-radius:8px;">
     <button class="mobile-nav-close" aria-label="Fermer le menu" style="background:none;border:none;color:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <a href="index.html">Accueil</a>
@@ -125,7 +136,7 @@
 <footer class="site-footer">
   <div class="container footer-top">
     <div class="footer-brand">
-      <img src="images/logo.png" alt="Solidia Interim">
+      <img src="images/logo.svg" alt="Solidia Interim" width="84" height="30">
       <p>Agence d'intérim française. Nous recrutons en Roumanie des profils qualifiés, sous contrat de travail français, et prenons en charge toute leur logistique.</p>
       <div class="footer-social">
         <a href="https://www.linkedin.com/company/solidia-interim/" aria-label="Solidia Interim sur LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20.4h3.38zM5.25 3.6a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 20.4h-3.37v-5.86c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1v5.96H9.5V8.5h3.24v1.63h.05c.45-.85 1.56-1.75 3.2-1.75 3.42 0 4.05 2.25 4.05 5.18z"/></svg></a>
@@ -167,6 +178,15 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js"></script>
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Gestion des cookies" hidden>
+  <div class="container cookie-banner-inner">
+    <p>Nous utilisons des cookies de mesure d'audience (Google Analytics) pour comprendre comment le site est utilisé. Aucun cookie publicitaire n'est déposé. Vous pouvez accepter ou refuser ces cookies à tout moment — voir notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="cookie-refuse">Refuser</button>
+      <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Accepter</button>
+    </div>
+  </div>
+</div>
+<script src="js/main.js?v=20261214"></script>
 </body>
 </html>
