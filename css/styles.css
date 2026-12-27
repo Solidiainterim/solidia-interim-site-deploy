@@ -94,6 +94,7 @@ section{ padding:clamp(3rem, 6vw, 5.5rem) 0; }
   margin-bottom:1.1em;
 }
 .section-dark .kicker{ background:rgba(255,255,255,.12); color:var(--brand-lime); border-color:rgba(255,255,255,.22); }
+.section-dark .card{ color:var(--text-main); }
 
 .lead{ font-size:1.1rem; color:var(--text-muted); max-width:60ch; }
 .section-head{ max-width:760px; margin-bottom:2.6rem; }
@@ -295,6 +296,7 @@ section{ padding:clamp(3rem, 6vw, 5.5rem) 0; }
 .check-list li{
   display:flex; gap:.7em; align-items:flex-start; margin-bottom:.85em;
 }
+.check-list li:last-child{ margin-bottom:0; }
 .check-list svg{ width:20px; height:20px; color:var(--brand-green); flex:none; margin-top:.15em; }
 
 /* Comparison table */

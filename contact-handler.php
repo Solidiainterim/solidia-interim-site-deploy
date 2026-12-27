@@ -28,6 +28,12 @@ $email   = nettoyer($_POST['email'] ?? '');
 $profil  = nettoyer($_POST['profil'] ?? '');
 $message = nettoyer($_POST['message'] ?? '');
 
+// Anti-injection d'en-têtes : $nom est réinjecté tel quel dans l'en-tête
+// "Reply-To" plus bas. Sans ce nettoyage, un robot peut y glisser un retour
+// à la ligne suivi de ses propres en-têtes (Bcc, Subject...) et transformer
+// le formulaire en relais pour envoyer du spam à des tiers via notre serveur.
+$nom = str_replace(["\r", "\n"], '', $nom);
+
 $erreurs = [];
 if ($nom === '') $erreurs[] = 'nom';
 if ($tel === '') $erreurs[] = 'tel';
